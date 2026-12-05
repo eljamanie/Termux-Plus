@@ -1,9 +1,12 @@
-name: Attach Debug APKs To Release
+name: Attach Release APKs To Release
 
 on:
   release:
     types:
       - published
+
+permissions:
+  contents: write
 
 jobs:
   attach-apks:
@@ -13,13 +16,13 @@ jobs:
       matrix:
         package_variant: [ apt-android-7 ]
     env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ env.GITHUB_REF }}
+          ref: ${{ github.ref }}
 
       - name: Setup java 17 as required by gradle
         uses: actions/setup-java@v4
@@ -27,16 +30,25 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Rust Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
+
       - name: Build and attach APKs to release
         shell: bash {0}
         env:
           PACKAGE_VARIANT: ${{ matrix.package_variant }}
         run: |
           exit_on_error() {
-              echo "$1"
-              echo "Deleting '$RELEASE_VERSION_NAME' release and '$GITHUB_REF' tag"
-              hub release delete "$RELEASE_VERSION_NAME"
-              git push --delete origin "$GITHUB_REF"
+              echo "::error::$1"
+              echo "The release and tag are retained so the build or upload can be retried."
               exit 1
           }
 
@@ -46,14 +58,14 @@ jobs:
            exit_on_error "The versionName '${RELEASE_VERSION_NAME/v/}' is not a valid version as per semantic version '2.0.0' spec in the format 'major.minor.patch(-prerelease)(+buildmetadata)'. https://semver.org/spec/v2.0.0.html."
           fi
 
-          APK_DIR_PATH="./app/build/outputs/apk/debug"
-          APK_VERSION_TAG="$RELEASE_VERSION_NAME+${{ env.PACKAGE_VARIANT }}-github-debug"
+          APK_DIR_PATH="./app/build/outputs/apk/release"
+          APK_VERSION_TAG="$RELEASE_VERSION_NAME+${{ env.PACKAGE_VARIANT }}-github-release"
           APK_BASENAME_PREFIX="termux-app_$APK_VERSION_TAG"
 
           echo "Building APKs for 'APK_VERSION_TAG' release"
           export TERMUX_APK_VERSION_TAG="$APK_VERSION_TAG" # Used by app/build.gradle
           export TERMUX_PACKAGE_VARIANT="${{ env.PACKAGE_VARIANT }}" # Used by app/build.gradle
-          if ! ./gradlew assembleDebug; then
+          if ! ./gradlew assembleRelease; then
             exit_on_error "Build failed for '$APK_VERSION_TAG' release."
           fi
 
@@ -84,6 +96,7 @@ jobs:
             "$APK_DIR_PATH/${APK_BASENAME_PREFIX}_x86_64.apk" \
             "$APK_DIR_PATH/${APK_BASENAME_PREFIX}_x86.apk" \
             "$APK_DIR_PATH/${APK_BASENAME_PREFIX}_sha256sums" \
+            --clobber \
           ; then
             exit_on_error "Attach APKs to release failed for '$APK_VERSION_TAG' release."
           fi

@@ -3,8 +3,9 @@ name: Test app
 on:
   workflow_dispatch:
   pull_request:
-    branches:
-      - master
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}
@@ -21,6 +22,14 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: '17'
+    - name: Setup Rust Android targets
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
+    - name: Install Android SDK packages
+      run: sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
     - name: Execute tests
       run: |
         ./gradlew test

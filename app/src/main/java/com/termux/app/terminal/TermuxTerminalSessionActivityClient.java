@@ -12,7 +12,7 @@ import android.graphics.Typeface;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
 import android.text.TextUtils;
-import android.widget.ListView;
+import com.termux.app.SessionTabsView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.termux.R;
@@ -140,12 +140,27 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         termuxSessionListNotifyUpdated();
     }
 
+    private final java.util.Set<TerminalSession> confirmedKills = new java.util.HashSet<>();
+
+    public void killConfirmedSession(TerminalSession session) {
+        if (session.isRunning()) {
+            confirmedKills.add(session);
+            session.finishIfRunning();
+        } else {
+            removeFinishedSession(session);
+        }
+    }
+
     @Override
     public void onSessionFinished(@NonNull TerminalSession finishedSession) {
         TermuxService service = mActivity.getTermuxService();
         if (service == null || service.wantsToStop()) {
             // The service wants to stop as soon as possible.
             mActivity.finishActivityIfNotFinishing();
+            return;
+        }
+        if (confirmedKills.remove(finishedSession)) {
+            removeFinishedSession(finishedSession);
             return;
         }
         int index = service.getIndexOfSession(finishedSession);
@@ -296,6 +311,7 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         }
         // We call the following even when the session is already being displayed since config may
         // be stale, like current session not selected or scrolled to.
+        mActivity.termuxSessionListNotifyUpdated();
         checkAndScrollToSession(session);
         // Background color may have changed. If the background is image and already set,
         // no need for update.
@@ -458,12 +474,10 @@ public class TermuxTerminalSessionActivityClient extends TermuxTerminalSessionCl
         final int indexOfSession = service.getIndexOfSession(session);
         if (indexOfSession < 0)
             return;
-        final ListView termuxSessionsListView = mActivity.findViewById(R.id.terminal_sessions_list);
+        final SessionTabsView termuxSessionsListView = mActivity.findViewById(R.id.terminal_sessions_list);
         if (termuxSessionsListView == null)
             return;
-        termuxSessionsListView.setItemChecked(indexOfSession, true);
-        // Delay is necessary otherwise sometimes scroll to newly added session does not happen
-        termuxSessionsListView.postDelayed(() -> termuxSessionsListView.smoothScrollToPosition(indexOfSession), 1000);
+        termuxSessionsListView.setSelection(indexOfSession);
     }
 
     String toToastTitle(TerminalSession session) {

@@ -101,6 +101,15 @@ public final class TermuxPreferenceConstants {
 
         public static final boolean DEFAULT_TERMINAL_MARGIN_ADJUSTMENT = true;
 
+        /** Defines the session header height, in dp. */
+        public static final String KEY_SESSION_HEADER_HEIGHT = "session_header_height";
+
+        public static final int DEFAULT_SESSION_HEADER_HEIGHT = 40;
+
+        public static final int MIN_SESSION_HEADER_HEIGHT = 20;
+
+        public static final int MAX_SESSION_HEADER_HEIGHT = 80;
+
         /**
          * Defines the key for whether to show terminal toolbar containing extra keys and text input field.
          */
@@ -223,6 +232,11 @@ public final class TermuxPreferenceConstants {
         public static final String KEY_MONET_BACKGROUND_ENABLED = "monet_background_enabled";
 
         public static final boolean DEFAULT_VALUE_MONET_BACKGROUND_ENABLED = false;
+
+        /** Defines whether the active session tab uses its own highlighted background color. */
+        public static final String KEY_ACTIVE_SESSION_BACKGROUND_ENABLED = "active_session_background_enabled";
+
+        public static final boolean DEFAULT_VALUE_ACTIVE_SESSION_BACKGROUND_ENABLED = false;
     }
 
     /**

@@ -1,7 +1,7 @@
 package com.termux.terminal;
 
 /**
- * Native methods for creating and managing pseudoterminal subprocesses. C code is in jni/termux.c.
+ * Native methods for creating and managing pseudoterminal subprocesses. JNI bridge is in jni/termux.c; PTY management is in rust/src/lib.rs.
  */
 final class JNI {
 

@@ -30,7 +30,7 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.ListView;
+import com.termux.app.SessionTabsView;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 import com.termux.R;
@@ -276,6 +276,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         setSettingsButtonView();
         setNewSessionButtonView();
         setToggleKeyboardView();
+        HeaderControls.install(this);
         registerForContextMenu(mTerminalView);
         FileReceiverActivity.updateFileReceiverActivityComponentsState(this);
         try {
@@ -339,6 +340,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         configureViewVisibility(R.id.terminal_monetbackground, mPreferences.isMonetBackgroundEnabled());
         configureBackgroundBlur(R.id.sessions_backgroundblur, R.id.sessions_background, mPreferences.isSessionsBlurEnabled(), 0.5f);
         configureExtraKeysBackground();
+        HeaderControls.applySize(this);
     
         registerTermuxActivityBroadcastReceiver();
     }
@@ -357,6 +359,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         configureViewVisibility(R.id.terminal_monetbackground, mPreferences.isMonetBackgroundEnabled());
         configureBackgroundBlur(R.id.sessions_backgroundblur, R.id.sessions_background, mPreferences.isSessionsBlurEnabled(), 0.5f);
         configureExtraKeysBackground();
+        HeaderControls.applySize(this);
+        if (mTermuxSessionListViewController != null)
+            termuxSessionListNotifyUpdated();
         
         // Check if a crash happened on last run of the app or if a plugin crashed and show a
         // notification with the crash details if it did
@@ -379,7 +384,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     private void configureExtraKeysBackground() {
         View extraKeysBackground = findViewById(R.id.extrakeys_background);
         View extraKeysBackgroundBlur = findViewById(R.id.extrakeys_backgroundblur);
-        boolean isToolbarToggled = mPreferences.toogleShowTerminalToolbar();
+        boolean isToolbarToggled = mPreferences.shouldShowTerminalToolbar();
 
         if (!isToolbarToggled) {
             extraKeysBackgroundBlur.setVisibility(View.GONE);
@@ -545,7 +550,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     private void setTermuxSessionsListView() {
-        ListView termuxSessionsListView = findViewById(R.id.terminal_sessions_list);
+        SessionTabsView termuxSessionsListView = findViewById(R.id.terminal_sessions_list);
         mTermuxSessionListViewController = new TermuxSessionsListViewController(this, mTermuxService.getTermuxSessions());
         termuxSessionsListView.setAdapter(mTermuxSessionListViewController);
         termuxSessionsListView.setOnItemClickListener(mTermuxSessionListViewController);
@@ -672,7 +677,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         if (getDrawer().isDrawerOpen(Gravity.LEFT)) {
             getDrawer().closeDrawers();
         } else if (!getDrawer().isDrawerOpen(Gravity.LEFT)) {
-            getDrawer().openDrawer(Gravity.LEFT);
+            getDrawer().closeDrawers();
         }
     }
 
@@ -794,17 +799,21 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         mTerminalView.onContextMenuClosed(menu);
     }
 
+    public void onCloseCurrentSessionClicked(View view) {
+        showKillSessionDialog(getCurrentSession());
+    }
+
     private void showKillSessionDialog(TerminalSession session) {
         if (session == null)
             return;
         final AlertDialog.Builder b = new AlertDialog.Builder(this);
         b.setIcon(android.R.drawable.ic_dialog_alert);
         b.setMessage(R.string.title_confirm_kill_process);
-        b.setPositiveButton(android.R.string.ok, (dialog, id) -> {
+        b.setPositiveButton(R.string.session_kill_yes, (dialog, id) -> {
             dialog.dismiss();
-            session.finishIfRunning();
+            mTermuxTerminalSessionActivityClient.killConfirmedSession(session);
         });
-        b.setNegativeButton(android.R.string.cancel, null);
+        b.setNegativeButton(R.string.session_kill_no, null);
         b.show();
     }
 

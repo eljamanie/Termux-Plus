@@ -2,6 +2,7 @@ apply plugin: 'com.android.library'
 apply plugin: 'maven-publish'
 
 android {
+    sourceSets.main.jniLibs.srcDirs = project.hasProperty("termuxLocalNative") ? ["src/main/jniLibs"] : []
     namespace "com.termux.emulator"
 
     compileSdkVersion project.properties.compileSdkVersion.toInteger()
@@ -29,7 +30,7 @@ android {
         }
     }
 
-    externalNativeBuild {
+    if (!project.hasProperty("termuxLocalNative")) externalNativeBuild {
         ndkBuild {
             path "src/main/jni/Android.mk"
         }
@@ -77,5 +78,17 @@ afterEvaluate {
                 artifact(sourceJar)
             }
         }
+    }
+}
+
+if (!project.hasProperty('termuxLocalNative')) {
+    def rustPty = tasks.register('buildRustPty', Exec) {
+        workingDir rootProject.projectDir
+        commandLine 'sh', rootProject.file('tools/build-rust-ndk.sh').absolutePath
+        inputs.files fileTree('src/main/rust/src'), file('src/main/rust/Cargo.toml'), file('src/main/rust/Cargo.lock')
+        outputs.dir file('src/main/rust/prebuilt')
+    }
+    tasks.configureEach {
+        if (name.startsWith('configureNdkBuild') || name.startsWith('buildNdkBuild') || name == 'preBuild') dependsOn rustPty
     }
 }

@@ -1,9 +1,16 @@
-<com.google.android.material.textview.MaterialTextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/session_title"
-    android:layout_width="match_parent"
-    android:layout_height="?android:attr/listPreferredItemHeight"
-    android:background="@drawable/session_background_selected"
-    android:ellipsize="marquee"
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textview.MaterialTextView
+    android:textSize="12.0sp"
+    android:ellipsize="end"
+    android:singleLine="true"
     android:gravity="start|center_vertical"
-    android:padding="6dip"
-    android:textSize="14sp" />
+    android:id="@+id/session_title"
+    android:background="@drawable/session_background_selected"
+    android:paddingLeft="10.0dip"
+    android:paddingRight="10.0dip"
+    android:paddingTop="0.0dip"
+    android:paddingBottom="0.0dip"
+    android:layout_width="wrap_content"
+    android:minWidth="40.0dip"
+    android:layout_height="fill_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android" />

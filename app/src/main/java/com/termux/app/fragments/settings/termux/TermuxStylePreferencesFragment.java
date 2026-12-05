@@ -85,6 +85,9 @@ class TermuxStylePreferencesDataStore extends PreferenceDataStore {
             case "monet_background_enabled":
                 mPreferences.setMonetBackgroundEnabled(value);
                 break;
+            case "active_session_background_enabled":
+                mPreferences.setActiveSessionBackgroundEnabled(value);
+                break;
             default:
                 break;
         }
@@ -103,6 +106,8 @@ class TermuxStylePreferencesDataStore extends PreferenceDataStore {
                 return mPreferences.isSessionsBlurEnabled();
             case "monet_background_enabled":
                 return mPreferences.isMonetBackgroundEnabled();
+            case "active_session_background_enabled":
+                return mPreferences.isActiveSessionBackgroundEnabled();
             default:
                 return false;
         }

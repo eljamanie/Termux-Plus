@@ -86,6 +86,37 @@ public class TermuxAppSharedPreferences extends AppSharedPreferences {
         SharedPreferenceUtils.setBoolean(mSharedPreferences, TERMUX_APP.KEY_TERMINAL_MARGIN_ADJUSTMENT, value, false);
     }
 
+    public int getSessionHeaderHeight() {
+        int height = SharedPreferenceUtils.getInt(mSharedPreferences, TERMUX_APP.KEY_SESSION_HEADER_HEIGHT,
+            TERMUX_APP.DEFAULT_SESSION_HEADER_HEIGHT);
+        return DataUtils.clamp(height, TERMUX_APP.MIN_SESSION_HEADER_HEIGHT, TERMUX_APP.MAX_SESSION_HEADER_HEIGHT);
+    }
+
+    public void setSessionHeaderHeight(int height) {
+        height = DataUtils.clamp(height, TERMUX_APP.MIN_SESSION_HEADER_HEIGHT, TERMUX_APP.MAX_SESSION_HEADER_HEIGHT);
+        SharedPreferenceUtils.setInt(mSharedPreferences, TERMUX_APP.KEY_SESSION_HEADER_HEIGHT, height, false);
+    }
+
+    public String getSessionTabWidthMode() {
+        String mode = SharedPreferenceUtils.getString(mSharedPreferences, "session_tab_width_mode", "custom", true);
+        return "name".equals(mode) ? "name" : "custom";
+    }
+
+    public void setSessionTabWidthMode(String mode) {
+        SharedPreferenceUtils.setString(mSharedPreferences, "session_tab_width_mode",
+            "name".equals(mode) ? "name" : "custom", false);
+    }
+
+    public int getSessionTabCustomWidth() {
+        return DataUtils.clamp(SharedPreferenceUtils.getInt(mSharedPreferences,
+            "session_tab_custom_width", 120), 40, 600);
+    }
+
+    public void setSessionTabCustomWidth(int width) {
+        SharedPreferenceUtils.setInt(mSharedPreferences, "session_tab_custom_width",
+            DataUtils.clamp(width, 40, 600), false);
+    }
+
     public boolean isSoftKeyboardEnabled() {
         return SharedPreferenceUtils.getBoolean(mSharedPreferences, TERMUX_APP.KEY_SOFT_KEYBOARD_ENABLED, TERMUX_APP.DEFAULT_VALUE_KEY_SOFT_KEYBOARD_ENABLED);
     }
@@ -256,6 +287,17 @@ public class TermuxAppSharedPreferences extends AppSharedPreferences {
     
     public void setMonetBackgroundEnabled(boolean value) {
         SharedPreferenceUtils.setBoolean(mSharedPreferences, TERMUX_APP.KEY_MONET_BACKGROUND_ENABLED, value, false);
+    }
+
+    public boolean isActiveSessionBackgroundEnabled() {
+        return SharedPreferenceUtils.getBoolean(mSharedPreferences,
+            TERMUX_APP.KEY_ACTIVE_SESSION_BACKGROUND_ENABLED,
+            TERMUX_APP.DEFAULT_VALUE_ACTIVE_SESSION_BACKGROUND_ENABLED);
+    }
+
+    public void setActiveSessionBackgroundEnabled(boolean value) {
+        SharedPreferenceUtils.setBoolean(mSharedPreferences,
+            TERMUX_APP.KEY_ACTIVE_SESSION_BACKGROUND_ENABLED, value, false);
     }
 
     public boolean arePluginErrorNotificationsEnabled(boolean readFromFile) {

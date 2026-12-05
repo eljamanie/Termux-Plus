@@ -10,3 +10,6 @@
 -dontobfuscate
 #-renamesourcefileattribute SourceFile
 #-keepattributes SourceFile,LineNumberTable
+
+# libnrb registers all methods through JNI_OnLoad, including Java-unused ones.
+-keep class org.chickenhook.restrictionbypass.NativeReflectionBypass { *; }

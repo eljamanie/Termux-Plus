@@ -1,166 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
 <com.termux.app.terminal.TermuxActivityRootView
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/activity_termux_root_view"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
     android:orientation="vertical"
-    android:fitsSystemWindows="true">
-
+    android:id="@+id/activity_termux_root_view"
+    android:fitsSystemWindows="true"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
     <RelativeLayout
+        android:orientation="vertical"
         android:id="@+id/activity_termux_root_relative_layout"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginHorizontal="0dp"
-        android:layout_marginVertical="0dp"
-        android:orientation="vertical">
-
+        android:layout_width="fill_parent"
+        android:layout_height="0.0dip"
+        android:layout_weight="1.0"
+        android:layout_marginHorizontal="0.0dip"
+        android:layout_marginVertical="0.0dip">
+        <LinearLayout
+            android:id="@+id/terminal_sessions_header"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/background_accent"
+            android:layout_width="fill_parent"
+            android:layout_height="40.0dip"
+            android:layout_alignParentTop="true">
+            <com.termux.app.SessionTabsView
+                android:id="@+id/terminal_sessions_list"
+                android:layout_width="0.0dip"
+                android:layout_height="fill_parent"
+                android:layout_weight="1.0"
+                android:scrollbars="none"
+                android:gravity="center_vertical" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/new_session_button"
+                android:layout_width="40.0dip"
+                android:layout_height="40.0dip"
+                android:contentDescription="@string/action_new_session"
+                android:text="+"
+                android:textSize="22.0sp"
+                android:textColor="@color/menu_accent"
+                style="?android:attr/buttonBarButtonStyle" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/close_session_button"
+                android:layout_width="40.0dip"
+                android:layout_height="40.0dip"
+                android:contentDescription="Close current session"
+                android:onClick="onCloseCurrentSessionClicked"
+                android:text="×"
+                android:textSize="24.0sp"
+                android:textColor="@color/menu_accent"
+                style="?android:attr/buttonBarButtonStyle" />
+        </LinearLayout>
         <androidx.drawerlayout.widget.DrawerLayout
             android:id="@+id/drawer_layout"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_alignParentTop="true"
-            android:layout_above="@+id/terminal_toolbar_view_pager">
-
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:layout_above="@+id/terminal_toolbar_view_pager"
+            android:layout_below="@+id/terminal_sessions_header">
             <View
                 android:id="@+id/terminal_monetbackground"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:background="@color/background_accent"/>
-
+                android:background="@color/background_accent"
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent" />
             <com.termux.view.TerminalView
+                android:scrollbarThumbVertical="@drawable/terminal_scroll_shape"
                 android:id="@+id/terminal_view"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:defaultFocusHighlightEnabled="false"
                 android:focusableInTouchMode="true"
-                android:layout_marginRight="3dp"
-                android:layout_marginLeft="3dp"
-                android:overScrollMode="never"
-                android:smoothScrollbar="false"
+                android:scrollbars="vertical"
+                android:layout_width="fill_parent"
+                android:layout_height="fill_parent"
+                android:layout_marginLeft="3.0dip"
+                android:layout_marginRight="3.0dip"
                 android:scrollingCache="true"
                 android:fastScrollEnabled="false"
-                android:scrollbarThumbVertical="@drawable/terminal_scroll_shape"
-                android:scrollbars="vertical"
-                tools:ignore="UnusedAttribute" />
-
+                android:smoothScrollbar="false"
+                android:overScrollMode="never"
+                android:defaultFocusHighlightEnabled="false" />
             <RelativeLayout
-                android:layout_width="240dp"
-                android:layout_height="match_parent"
                 android:layout_gravity="start"
-                android:orientation="vertical">
-
+                android:orientation="vertical"
+                android:layout_width="240.0dip"
+                android:layout_height="fill_parent">
                 <com.github.mmin18.widget.RealtimeBlurView
                     android:id="@+id/sessions_backgroundblur"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    app:realtimeBlurRadius="10dp"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
+                    app:realtimeBlurRadius="10.0dip"
                     app:realtimeOverlayColor="@android:color/transparent" />
-
                 <View
                     android:id="@+id/sessions_background"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/background_accent"/>
-
+                    android:background="@color/background_accent"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent" />
                 <LinearLayout
-                    android:id="@+id/left_drawer"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:orientation="vertical"
+                    android:id="@+id/left_drawer"
                     android:background="@android:color/transparent"
-                    android:choiceMode="singleChoice"
+                    android:descendantFocusability="blocksDescendants"
+                    android:layout_width="fill_parent"
+                    android:layout_height="fill_parent"
                     android:divider="@android:color/transparent"
-                    android:dividerHeight="0dp"
-                    android:descendantFocusability="blocksDescendants">
-
+                    android:dividerHeight="0.0dip"
+                    android:choiceMode="singleChoice">
                     <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
+                        android:orientation="horizontal"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content">
                         <ImageButton
                             android:id="@+id/settings_button"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:src="@drawable/ic_settings"
                             android:background="@null"
+                            android:layout_width="40.0dip"
+                            android:layout_height="40.0dip"
+                            android:src="@drawable/ic_settings"
                             android:contentDescription="@string/action_open_settings"
                             app:tint="@color/menu_accent" />
                     </LinearLayout>
-
-                    <ListView
-                        android:id="@+id/terminal_sessions_list"
-                        android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1"
-                        android:layout_gravity="top"
-                        android:choiceMode="singleChoice"
-                        android:divider="@android:color/transparent"
-                        android:longClickable="true" />
-
+                    <View
+                        android:layout_width="fill_parent"
+                        android:layout_height="0.0dip"
+                        android:layout_weight="1.0" />
                     <LinearLayout
-                        style="?android:attr/buttonBarStyle"
-                        android:layout_width="match_parent"
+                        android:orientation="horizontal"
+                        android:layout_width="fill_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-
+                        style="?android:attr/buttonBarStyle">
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/toggle_keyboard_button"
-                            style="?android:attr/buttonBarButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="60dp"
-                            android:layout_weight="1"
+                            android:textColor="@color/menu_accent"
                             android:layout_gravity="center_horizontal"
+                            android:id="@+id/toggle_keyboard_button"
+                            android:layout_width="40.0dip"
+                            android:layout_height="40.0dip"
                             android:text="@string/action_toggle_soft_keyboard"
                             android:textAllCaps="true"
-                            android:textColor="@color/menu_accent" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/new_session_button"
-                            style="?android:attr/buttonBarButtonStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="60dp"
-                            android:layout_weight="1"
-                            android:layout_gravity="center_horizontal"
-                            android:text="@string/action_new_session"
-                            android:textAllCaps="true"
-                            android:textColor="@color/menu_accent" />
+                            style="?android:attr/buttonBarButtonStyle" />
                     </LinearLayout>
                 </LinearLayout>
             </RelativeLayout>
         </androidx.drawerlayout.widget.DrawerLayout>
-
         <com.github.mmin18.widget.RealtimeBlurView
             android:id="@+id/extrakeys_backgroundblur"
-            android:layout_width="match_parent"
-            android:layout_height="37.5dp"
+            android:layout_width="fill_parent"
+            android:layout_height="37.5dip"
             android:layout_alignParentBottom="true"
-            app:realtimeBlurRadius="10dp"
+            app:realtimeBlurRadius="10.0dip"
             app:realtimeOverlayColor="@android:color/transparent" />
-
         <View
             android:id="@+id/extrakeys_background"
-            android:layout_width="match_parent"
-            android:layout_height="37.5dp"
-            android:layout_alignParentBottom="true"
-            android:background="@color/background_accent"/>
-
+            android:background="@color/background_accent"
+            android:layout_width="fill_parent"
+            android:layout_height="37.5dip"
+            android:layout_alignParentBottom="true" />
         <androidx.viewpager.widget.ViewPager
             android:id="@+id/terminal_toolbar_view_pager"
+            android:background="@android:color/transparent"
             android:visibility="gone"
-            android:layout_width="match_parent"
-            android:layout_height="37.5dp"
-            android:layout_alignParentBottom="true"
-            android:background="@android:color/transparent"/>
+            android:layout_width="fill_parent"
+            android:layout_height="37.5dip"
+            android:layout_alignParentBottom="true" />
     </RelativeLayout>
-
     <View
         android:id="@+id/activity_termux_bottom_space_view"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@android:color/transparent" />
-
+        android:background="@android:color/transparent"
+        android:layout_width="fill_parent"
+        android:layout_height="0.0dip" />
 </com.termux.app.terminal.TermuxActivityRootView>

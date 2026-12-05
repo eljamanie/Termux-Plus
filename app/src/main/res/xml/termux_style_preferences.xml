@@ -32,6 +32,13 @@
     <PreferenceCategory
         app:key="sessions"
         app:title="@string/termux_sessions_header">
+
+        <SwitchPreferenceCompat
+            app:key="active_session_background_enabled"
+            app:defaultValue="false"
+            app:summaryOff="@string/termux_active_session_background_enabled_off"
+            app:summaryOn="@string/termux_active_session_background_enabled_on"
+            app:title="@string/termux_active_session_background_enabled_title" />
         
         <SwitchPreferenceCompat
             app:key="sessions_blur_enabled"

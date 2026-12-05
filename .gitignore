@@ -6,6 +6,8 @@
 build/
 release/
 *.apk
+*.apk.sha256
+*_sha256sums
 *.so
 .externalNativeBuild
 .cxx
@@ -19,6 +21,18 @@ local.properties
 
 # Signing files
 .signing/
+/signing/
+*.jks
+*.keystore
+*.p12
+*.idsig
+
+# Local environment and tool installations
+.env
+.env.*
+!.env.example
+/build-tools/
+/android-sdk/
 
 # Intellij
 .idea/
@@ -37,3 +51,7 @@ local.properties
 .swp
 ehthumbs.db
 Thumbs.db
+
+# Rust build products
+/terminal-emulator/src/main/rust/target/
+/terminal-emulator/src/main/rust/prebuilt/

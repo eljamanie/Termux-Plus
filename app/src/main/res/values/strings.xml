@@ -2,7 +2,7 @@
 
 <!DOCTYPE resources [
     <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-    <!ENTITY TERMUX_APP_NAME "Termux:Monet">
+    <!ENTITY TERMUX_APP_NAME "Termux+">
     <!ENTITY TERMUX_API_APP_NAME "Termux:API">
     <!ENTITY TERMUX_GUI_APP_NAME "Termux:GUI">
     <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
@@ -211,6 +211,9 @@
             <!-- View Category -->
             <string name="termux_terminal_view_view_header">View</string>
 
+                <string name="termux_session_header_height_title">Session header height</string>
+                <string name="termux_session_header_height_summary">Customize the session header height from 20 to 80 dp.</string>
+
                 <!-- Terminal View Margin Adjustment -->
                 <string name="termux_terminal_view_terminal_margin_adjustment_title">Terminal Margin Adjustment</string>
                 <string name="termux_terminal_view_terminal_margin_adjustment_off">Terminal margin adjustment will be disabled.</string>
@@ -255,6 +258,11 @@
                 
             <!-- Sessions Category -->
             <string name="termux_sessions_header">Sessions Menu</string>
+
+                <!-- Active Session Background -->
+                <string name="termux_active_session_background_enabled_title">Active Session Background</string>
+                <string name="termux_active_session_background_enabled_off">Active session background follows the Monet background setting. (Default)</string>
+                <string name="termux_active_session_background_enabled_on">Highlight the currently active session with a background color and update it live.</string>
             
                 <!-- Sessions Blur -->
                 <string name="termux_sessions_blur_enabled_title">Sessions Blurred Background</string>
@@ -300,4 +308,11 @@
     <!-- Donate Preference -->
     <string name="donate_preference_title">Donate</string>
 
+    <string name="session_kill_yes">Yes</string>
+    <string name="session_kill_no">No</string>
+    <string name="termux_session_tab_width_mode_title">Session tab width</string>
+    <string name="termux_session_tab_custom_width_title">Custom tab width (dp)</string>
+    <string name="termux_session_tab_custom_width_hint">Enter a whole number from 40 to 600 dp. Default: 120 dp.</string>
+    <string-array name="session_tab_width_modes"><item>Fit session name</item><item>Custom width</item></string-array>
+    <string-array name="session_tab_width_mode_values" translatable="false"><item>name</item><item>custom</item></string-array>
 </resources>

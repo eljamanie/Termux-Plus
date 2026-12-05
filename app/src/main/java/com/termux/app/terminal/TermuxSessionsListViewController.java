@@ -57,7 +57,7 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         String sessionTitle = sessionAtRow.getTitle();
         String numberPart = "[" + (position + 1) + "] ";
         String sessionNamePart = (TextUtils.isEmpty(name) ? "" : name);
-        String sessionTitlePart = (TextUtils.isEmpty(sessionTitle) ? "" : ((sessionNamePart.isEmpty() ? "" : "\n") + sessionTitle));
+        String sessionTitlePart = (TextUtils.isEmpty(sessionTitle) ? "" : ((sessionNamePart.isEmpty() ? "" : " · ") + sessionTitle));
         String fullSessionTitle = numberPart + sessionNamePart + sessionTitlePart;
         SpannableString fullSessionTitleStyled = new SpannableString(fullSessionTitle);
         fullSessionTitleStyled.setSpan(boldSpan, 0, numberPart.length() + sessionNamePart.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
@@ -71,7 +71,14 @@ public class TermuxSessionsListViewController extends ArrayAdapter<TermuxSession
         }
         int defaultColor = shouldEnableDarkTheme ? Color.WHITE : Color.BLACK;
         int color = sessionRunning || sessionAtRow.getExitStatus() == 0 ? defaultColor : Color.RED;
-        sessionTitleView.setTextColor(color);
+        boolean active = sessionAtRow == mActivity.getCurrentSession();
+        boolean activeBackgroundEnabled = mActivity.getPreferences().isActiveSessionBackgroundEnabled();
+        boolean monetBackgroundEnabled = mActivity.getPreferences().isMonetBackgroundEnabled();
+        int activeBackground = activeBackgroundEnabled ? Color.rgb(0, 105, 92)
+            : monetBackgroundEnabled ? ContextCompat.getColor(mActivity, R.color.background_accent)
+            : Color.TRANSPARENT;
+        sessionRowView.setBackgroundColor(active ? activeBackground : Color.TRANSPARENT);
+        sessionTitleView.setTextColor(active && activeBackgroundEnabled ? Color.WHITE : color);
         return sessionRowView;
     }
 

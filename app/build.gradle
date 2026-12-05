@@ -23,8 +23,11 @@ android {
     defaultConfig {
         minSdkVersion project.properties.minSdkVersion.toInteger()
         targetSdkVersion project.properties.targetSdkVersion.toInteger()
+        if (project.hasProperty('termuxLocalNative')) {
+            ndk { abiFilters 'arm64-v8a' }
+        }
         versionCode 1020 // Always keep the same versionCode as Termux Upstream to allow users to swap between termux installations.
-        versionName "0.119.0-b1+monet36"
+        versionName "0.119.0-b1+plus"
 
         if (appVersionName) versionName = appVersionName
         validateVersionName(versionName)
@@ -33,7 +36,7 @@ android {
 
         manifestPlaceholders = [
             TERMUX_PACKAGE_NAME    : "com.termux",
-            TERMUX_APP_NAME        : "Termux:Monet",
+            TERMUX_APP_NAME        : "Termux+",
             TERMUX_API_APP_NAME    : "Termux:API",
             TERMUX_GUI_APP_NAME    : "Termux:GUI",
             TERMUX_BOOT_APP_NAME   : "Termux:Boot",
@@ -48,7 +51,7 @@ android {
                 enable ((gradle.startParameter.taskNames.any { it.contains("Debug") } && splitAPKsForDebugBuilds == "1") ||
                     (gradle.startParameter.taskNames.any { it.contains("Release") } && splitAPKsForReleaseBuilds == "1"))
                 reset()
-                include 'x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a'
+                include(* (project.hasProperty('termuxLocalNative') ? ['arm64-v8a'] : ['x86', 'x86_64', 'armeabi-v7a', 'arm64-v8a']))
                 universalApk true
             }
         }

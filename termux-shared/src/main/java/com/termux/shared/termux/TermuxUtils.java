@@ -516,8 +516,10 @@ public class TermuxUtils {
         if (context == null)
             return "null";
         StringBuilder markdownString = new StringBuilder();
-        markdownString.append("## Termux:Monet");
-        markdownString.append("\n\n").append(MarkdownUtils.getLinkMarkdownString("Termux-Monet", "https://github.com/Termux-Monet/termux-monet")).append(" - by Termux Community  ");
+        markdownString.append("## Termux+");
+        markdownString.append("\n\nTermux+ is a client (fork) of ").append(MarkdownUtils.getLinkMarkdownString("Termux-Monet", "https://github.com/Termux-Monet/termux-monet")).append(".  ");
+        markdownString.append("\n\nAuthor by @ainaz_xda  ");
+        markdownString.append("\n\nUpstream credits: Termux-Monet and the Termux Community.  ");
         markdownString.append("\n\n").append(context.getString(R.string.msg_about_termux_monet));
         markdownString.append("\n\n## Important Links");
         markdownString.append("\n\n### GitHub\n");

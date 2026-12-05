@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
 <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
-<!ENTITY TERMUX_APP_NAME "Termux:Monet">
+<!ENTITY TERMUX_APP_NAME "Termux+">
 <!ENTITY TERMUX_API_APP_NAME "Termux:API">
 <!ENTITY TERMUX_BOOT_APP_NAME "Termux:Boot">
 <!ENTITY TERMUX_FLOAT_APP_NAME "Termux:Float">
@@ -115,6 +115,11 @@
     <string name="termux_terminal_view_terminal_margin_adjustment_off">Menyesuaikan margin Terminal dinonaktifkan.</string>
     <string name="termux_terminal_view_preferences_summary">Preferensi Tampilan Teminal</string>
     <string name="termux_terminal_view_view_header">Tampilan</string>
+    <string name="termux_session_header_height_title">Tinggi header sesi</string>
+    <string name="termux_session_header_height_summary">Atur tinggi header sesi dari 20 sampai 80 dp.</string>
+    <string name="termux_active_session_background_enabled_title">Warna latar sesi aktif</string>
+    <string name="termux_active_session_background_enabled_off">Latar sesi aktif mengikuti pengaturan latar Monet. (Default)</string>
+    <string name="termux_active_session_background_enabled_on">Sorot sesi yang sedang aktif dengan warna latar dan perbarui secara langsung.</string>
     <string name="termux_terminal_view_terminal_margin_adjustment_on">Penyesuaian margin terminal akan diaktifkan. Ini harus diaktifkan untuk mencoba memperbaiki masalah di mana soft keyboard menutupi sebagian tombol tambahan/tampilan terminal. Jika hal ini menyebabkan layar berkedip pada perangkat Anda, nonaktifkan. (Default)</string>
     <string name="termux_terminal_view_activity_remove_title">Mencegah agar tetap berada di aplikasi terbaru</string>
     <string name="termux_terminal_view_activity_remove_off">Setelah menutup semua sesi terminal, &TERMUX_APP_NAME; akan ditutup dan tetap terlihat di aplikasi terbaru.</string>
@@ -128,4 +133,8 @@
     <string name="termux_style_preferences_summary">Preferensi untuk tampilan dan kostumisasi &TERMUX_APP_NAME;</string>
     <string name="termux_background_image_enabled_on">Gambar Latar Belakang akan diaktifkan.</string>
     <string name="termux_soft_keyboard_enabled_off">Keyboard Perangkat lunak Dinonaktifkan.</string>
+    <string name="termux_session_tab_width_mode_title">Lebar tab session</string>
+    <string name="termux_session_tab_custom_width_title">Lebar tab custom (dp)</string>
+    <string name="termux_session_tab_custom_width_hint">Masukkan angka bulat dari 40 sampai 600 dp. Default: 120 dp.</string>
+    <string-array name="session_tab_width_modes"><item>Sesuai nama session</item><item>Lebar custom</item></string-array>
 </resources>

@@ -2,6 +2,7 @@ apply plugin: 'com.android.library'
 apply plugin: 'maven-publish'
 
 android {
+    sourceSets.main.jniLibs.srcDirs = project.hasProperty("termuxLocalNative") ? ["src/main/jniLibs"] : []
     namespace "com.termux.shared"
     compileSdkVersion project.properties.compileSdkVersion.toInteger()
 
@@ -57,7 +58,7 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
-    externalNativeBuild {
+    if (!project.hasProperty("termuxLocalNative")) externalNativeBuild {
         ndkBuild {
             path file('src/main/cpp/Android.mk')
         }
